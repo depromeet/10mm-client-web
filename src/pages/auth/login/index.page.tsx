@@ -9,6 +9,7 @@ import { NATIVE_CUSTOM_EVENTS } from '@/constants/nativeCustomEvent';
 import { ROUTER } from '@/constants/router';
 import { eventLogger } from '@/utils';
 import { isAndroid, isIOS, isWebView } from '@/utils/appEnv';
+import { getSafeRedirectPath } from '@/utils/getSafeRedirectPath';
 import { css } from '@styled-system/css';
 
 const initKakao = () => {
@@ -32,7 +33,7 @@ export default function LoginPage() {
   const { mutateAsync: socialLoginAsyncMutate } = useSocialLogin();
   const { mutate: updateMemberFcmTokenMutate } = useUpdateMemberFcmToken();
   const { redirect } = router.query;
-  const redirectUrl = redirect ?? ROUTER.HOME;
+  const redirectUrl = getSafeRedirectPath(redirect);
 
   const onClickAppleLogin = () => {
     if (isWebView()) {
@@ -60,7 +61,7 @@ export default function LoginPage() {
       redirectUri: process.env.NEXT_PUBLIC_KAKAO_LOGIN_REDIRECT_URI,
       nonce: process.env.NEXT_PUBLIC_SNS_LOGIN_NONCE,
       throughTalk: isAndroid() ? false : true,
-      state: redirectUrl.toString(),
+      state: redirectUrl,
     });
   };
 
@@ -82,7 +83,7 @@ export default function LoginPage() {
               router.push(ROUTER.ONBOARDING.HOME);
               return;
             }
-            router.push(redirectUrl.toString());
+            router.push(redirectUrl);
           },
         },
       );
@@ -110,7 +111,7 @@ export default function LoginPage() {
               router.push(ROUTER.ONBOARDING.HOME);
               return;
             }
-            router.push(redirectUrl.toString());
+            router.push(redirectUrl);
           },
           onError: () => {
             window.Kakao.Auth.authorize({

@@ -6,6 +6,7 @@ import { AUTH_PROVIDER } from '@/constants/common';
 import { EVENT_LOG_CATEGORY, EVENT_LOG_NAME } from '@/constants/eventLog';
 import { ROUTER } from '@/constants/router';
 import { eventLogger } from '@/utils';
+import { getSafeRedirectPath } from '@/utils/getSafeRedirectPath';
 
 export default function KakaoCallbackPage() {
   const router = useRouter();
@@ -43,7 +44,7 @@ export default function KakaoCallbackPage() {
               router.push(ROUTER.ONBOARDING.HOME);
               return;
             }
-            router.push(`${state}` ?? ROUTER.HOME);
+            router.push(getSafeRedirectPath(state));
           },
         },
       );
