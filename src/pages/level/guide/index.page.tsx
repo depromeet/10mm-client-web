@@ -147,4 +147,5 @@ const growthSectionCss = css({
 
 const containerCss = css({
   minHeight: '720px',
+  overflowX: 'clip',
 });
