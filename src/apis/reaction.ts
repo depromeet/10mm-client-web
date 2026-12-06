@@ -70,6 +70,8 @@ export const useGetReactions = (recordId: number) => {
   return useQuery<GetReactionsResponse>({
     queryKey: getQueryKey('reactions', { recordId }),
     queryFn: () => REACTION_API.getReactions(recordId),
+    // 피드 목록이 채워 둔 캐시를 마운트 직후 다시 조회하지 않도록 한다. 리액션 변경 후에는 각 컴포넌트가 refetch한다.
+    staleTime: 30 * 1000,
   });
 };
 
