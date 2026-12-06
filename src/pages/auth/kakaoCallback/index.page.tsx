@@ -16,34 +16,37 @@ export default function KakaoCallbackPage() {
   useEffect(() => {
     (async () => {
       if (!code || !state) return;
-      await fetch('https://kauth.kakao.com/oauth/token', {
+      const response = await fetch('/api/auth/kakao-token', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: `grant_type=authorization_code&client_id=ada9b0c9e6fe56fcea00ebe8eccc2e20&redirect_uri=${process.env.NEXT_PUBLIC_KAKAO_LOGIN_REDIRECT_URI}&code=${code}&client_secret=29kEX8301Z514wfSmUFNENNKKjxCVGvB`,
-      }).then((res) => {
-        res.json().then((data) => {
-          mutateAsync(
-            {
-              provider: AUTH_PROVIDER.KAKAO,
-              idToken: data.id_token,
-            },
-            {
-              onSuccess: (successData) => {
-                if (successData?.memberId) {
-                  eventLogger.identify(successData.memberId.toString());
-                }
-
-                if (successData.landingStatus === 'TO_ONBOARDING') {
-                  eventLogger.logEvent(EVENT_LOG_CATEGORY.ONBOARDING, EVENT_LOG_NAME.ONBOARDING.SUCCESS_SIGNUP);
-                  router.push(ROUTER.ONBOARDING.HOME);
-                  return;
-                }
-                router.push(`${state}` ?? ROUTER.HOME);
-              },
-            },
-          );
-        });
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code }),
       });
+      if (!response.ok) {
+        router.replace(ROUTER.AUTH.LOGIN);
+        return;
+      }
+      const { idToken } = await response.json();
+
+      mutateAsync(
+        {
+          provider: AUTH_PROVIDER.KAKAO,
+          idToken,
+        },
+        {
+          onSuccess: (successData) => {
+            if (successData?.memberId) {
+              eventLogger.identify(successData.memberId.toString());
+            }
+
+            if (successData.landingStatus === 'TO_ONBOARDING') {
+              eventLogger.logEvent(EVENT_LOG_CATEGORY.ONBOARDING, EVENT_LOG_NAME.ONBOARDING.SUCCESS_SIGNUP);
+              router.push(ROUTER.ONBOARDING.HOME);
+              return;
+            }
+            router.push(`${state}` ?? ROUTER.HOME);
+          },
+        },
+      );
     })();
   }, [code, state]);
 

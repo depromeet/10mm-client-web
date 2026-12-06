@@ -25,7 +25,7 @@ export default function _document() {
     <Html lang="ko" suppressHydrationWarning>
       <Head>
         <link
-          rel="preload"
+          rel="stylesheet"
           as="style"
           crossOrigin=""
           href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css"

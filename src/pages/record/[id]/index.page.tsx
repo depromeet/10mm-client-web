@@ -254,11 +254,9 @@ const imageUploadTitleTextIconCss = css({
 });
 
 const imageUploadInputAreaCss = css({
-  // 임시 방편용
-  maxWidth: 'calc(475px - 32px)',
-  maxHeight: 'calc(475px - 32px)',
-  width: 'calc(100vw - 32px)',
-  height: 'calc(100vw - 32px)',
+  width: '100%',
+  height: 'auto',
+  aspectRatio: '1 / 1',
   borderRadius: '23.08px',
   borderWidth: '2px',
   borderColor: 'gray.gray400',
@@ -272,9 +270,7 @@ const imageUploadInputAreaCss = css({
 });
 
 const imageWrapperCss = css({
-  // 임시 방편용
-  maxWidth: 'calc(475px - 32px)',
-  maxHeight: 'calc(475px - 32px)',
+  width: '100%',
   position: 'relative',
 
   _before: {
