@@ -1,7 +1,13 @@
 import getQueryKey from '@/apis/getQueryKey';
 import apiInstance from '@/apis/instance.api';
 import { type FeedBaseType, type FeedItemType } from '@/apis/schema/feed';
-import { useInfiniteQuery, type UseInfiniteQueryOptions, useQuery, type UseQueryOptions } from '@tanstack/react-query';
+import {
+  useInfiniteQuery,
+  type UseInfiniteQueryOptions,
+  useQuery,
+  useQueryClient,
+  type UseQueryOptions,
+} from '@tanstack/react-query';
 
 interface GetFeedListRequest {
   visibility: FeedVisibilityType;
@@ -52,9 +58,19 @@ export const useInfiniteFeedList = (
   options?: UseInfiniteQueryOptions<GetFeedListResponse>,
 ) => {
   const queryKey = getQueryKey('feedList', request);
+  const queryClient = useQueryClient();
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const queryFn = (param: any) => FEED_API.getFeedList({ ...request, lastId: param.pageParam });
+  const queryFn = async (param: any) => {
+    const page = await FEED_API.getFeedList({ ...request, lastId: param.pageParam });
+    // 피드 응답에 담긴 리액션으로 카드별 리액션 캐시를 채워, 카드마다 /reactions를 다시 호출하지 않게 한다.
+    page.content.forEach((item) => {
+      if (item.reactions) {
+        queryClient.setQueryData(getQueryKey('reactions', { recordId: item.recordId }), item.reactions);
+      }
+    });
+    return page;
+  };
 
   const getNextPageParam = (lastPage: GetFeedListResponse): number | undefined => {
     return lastPage.last ? undefined : lastPage.content[lastPage.content.length - 1].recordId;
