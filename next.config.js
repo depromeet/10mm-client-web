@@ -19,7 +19,7 @@ const nextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'image.10mm.site',
+        hostname: 'image.tenmm.app',
         port: '',
       },
     ],
