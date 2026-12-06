@@ -1,3 +1,5 @@
+import { type EmojiType } from './reaction';
+
 /**
  * @description 미션 스키마
  * @param missionId
@@ -35,6 +37,7 @@ export interface MissionItemType {
   archiveStatus: ArchiveStatus;
   ttlFinishedAt: string;
   sort: number;
+  reactions?: { emojiType: EmojiType; count: number }[];
 }
 
 export interface MissionItemTypeWithRecordId extends MissionItemType {

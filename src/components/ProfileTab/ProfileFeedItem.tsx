@@ -5,13 +5,13 @@ import FeedThumbnail from './FeedThumbnail';
 
 function ProfileFeedItem(feed: FeedBaseType) {
   return (
-    <li className={feedItemCss}>
+    <div className={feedItemCss}>
       <FeedThumbnail imageUrl={feed.recordImageUrl} missionDuration={feed.duration} />
       <div>
         <p className={missionNameCss}>{feed.name}</p>
         <p className={sinceDayCss}>{feed.sinceDay}일차</p>
       </div>
-    </li>
+    </div>
   );
 }
 
@@ -42,7 +42,6 @@ const skeletonCss = css({
   animation: 'skeleton',
   aspectRatio: '1 / 1',
   width: '100%',
-  height: '100%',
 });
 
 const sinceDayCss = css({

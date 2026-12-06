@@ -6,6 +6,14 @@ import axios, { type AxiosError, type AxiosInstance, type AxiosResponse } from '
 export const BASE_URL = process.env.NEXT_PUBLIC_SEVER_API;
 const BASE_TIMEOUT = 10000;
 
+const storeReissuedAccessToken = (headers: AxiosResponse['headers']) => {
+  if (typeof window === 'undefined') return;
+
+  const authorization = Object.entries(headers).find(([name]) => name.toLowerCase() === 'authorization')?.[1];
+  const token = typeof authorization === 'string' ? /^Bearer\s+(\S+)$/i.exec(authorization.trim())?.[1] : undefined;
+  if (token) localStorage.setItem('accessToken', token);
+};
+
 const setInterceptors = (instance: AxiosInstance) => {
   instance.interceptors.request.use(
     async (config) => {
@@ -25,10 +33,12 @@ const setInterceptors = (instance: AxiosInstance) => {
 
   instance.interceptors.response.use(
     (response) => {
+      storeReissuedAccessToken(response.headers);
       return normalizeImageUrls(response?.data);
     },
     (error) => {
       if (axios.isAxiosError(error)) {
+        if (error.response) storeReissuedAccessToken(error.response.headers);
         if (error.response?.status === 401) {
           // if (typeof window !== 'undefined') {
           //   window.location.href = ROUTER.AUTH.LOGIN + '?redirect=' + window.location.pathname;

@@ -35,13 +35,6 @@ const historyThumbnailWrapperCss = css({
   position: 'relative',
   borderRadius: '16px',
   overflow: 'hidden',
-  maxWidth: 'calc(475px - 32px)',
-  maxHeight: 'calc(475px - 32px)',
-
-  '@media (max-width: 475px)': {
-    maxWidth: 'calc(100vw - 32px)',
-    maxHeight: 'calc(100vw - 32px)',
-  },
 });
 
 const positionCss = css({
