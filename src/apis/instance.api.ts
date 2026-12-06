@@ -1,5 +1,6 @@
 // import { ROUTER } from '@/constants/router';
 import { getTokens } from '@/services/auth/actions';
+import { normalizeImageUrls } from '@/utils/normalizeImageUrls';
 import axios, { type AxiosError, type AxiosInstance, type AxiosResponse } from 'axios';
 
 export const BASE_URL = process.env.NEXT_PUBLIC_SEVER_API;
@@ -24,7 +25,7 @@ const setInterceptors = (instance: AxiosInstance) => {
 
   instance.interceptors.response.use(
     (response) => {
-      return response?.data;
+      return normalizeImageUrls(response?.data);
     },
     (error) => {
       if (axios.isAxiosError(error)) {
