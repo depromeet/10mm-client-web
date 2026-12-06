@@ -36,9 +36,11 @@ function ProfileFeedList({ memberId, isMySelf }: { memberId: number; isMySelf: b
   return (
     <ul className={feedListCss}>
       {data?.map((feed) => (
-        <Link onClick={handleClickFeedItem} key={feed.recordId} href={getHref(feed.recordId.toString(), isMySelf)}>
-          <ProfileFeedItem {...feed} />
-        </Link>
+        <li key={feed.recordId}>
+          <Link onClick={handleClickFeedItem} href={getHref(feed.recordId.toString(), isMySelf)}>
+            <ProfileFeedItem {...feed} />
+          </Link>
+        </li>
       ))}
     </ul>
   );
@@ -65,5 +67,5 @@ const feedListCss = css({
   padding: '0 0 132px 0',
   columnGap: '12px',
   rowGap: '20px',
-  gridTemplateColumns: '1fr 1fr',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
 });
