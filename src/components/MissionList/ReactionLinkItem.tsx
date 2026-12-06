@@ -40,21 +40,28 @@ function ReactionItem(props: Omit<Props, 'href' | 'onClick'>) {
       subName={MISSION_CATEGORY_LABEL[props.category].label}
       imageUrl={MISSION_CATEGORY_LABEL[props.category].imgUrl}
     >
-      <ReactionList recordId={props.recordId} />
+      {props.reactions === undefined ? (
+        <FetchedReactionList recordId={props.recordId} />
+      ) : (
+        <ReactionList reactions={props.reactions} />
+      )}
     </TwoLineListItem>
   );
 }
 
-function ReactionList({ recordId }: { recordId: number }) {
+function FetchedReactionList({ recordId }: { recordId: number }) {
   const { data } = useGetReactions(recordId);
+  return <ReactionList reactions={data} />;
+}
 
-  if (!data || data.length === 0) {
+function ReactionList({ reactions }: Pick<Props, 'reactions'>) {
+  if (!reactions?.length) {
     return null;
   }
 
   return (
     <div className={reactionListCss}>
-      {data.map((item) => (
+      {reactions.map((item) => (
         <div key={item.emojiType} className={reactionItemCss}>
           <Image src={REACTION_EMOJI_IMAGE[item.emojiType]} alt={item.emojiType} width={16} height={16} />
           <span>{item.count}</span>
