@@ -52,8 +52,8 @@ export default function SigninPage() {
     <>
       {isPending && <Loading />}
       <form className={mainWrapperCss} onSubmit={onSubmit}>
-        <Input id={'userId'} name={'아이디'} variant={'normal'} />
-        <Input id={'password'} name={'비밀번호'} variant={'normal'} type={'password'} />
+        <Input id={'userId'} name={'아이디'} variant={'normal'} autoComplete="username" spellCheck={false} />
+        <Input id={'password'} name={'비밀번호'} variant={'normal'} type={'password'} autoComplete="current-password" />
         <Button variant="primary" size="large" type="submit">
           로그인
         </Button>
